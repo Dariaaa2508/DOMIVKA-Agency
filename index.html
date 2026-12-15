@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DOMIVKA — каталог будинків і котеджів для купівлі по всій Україні.">
+  <title>DOMIVKA — знайдіть свій дім</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html" aria-label="DOMIVKA — на головну"><span class="logo-mark">d</span><span>DOMIVKA</span></a>
+    <nav class="nav" id="nav">
+      <a href="#catalog">Каталог</a><a href="#about">Про нас</a><a href="#advantages">Переваги</a><a href="#contacts">Контакти</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn favorites-open" aria-label="Обране">♡ <span id="favCount">0</span></button>
+      <a class="button button-dark header-cta" href="#contacts">Знайти дім <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> АГЕНТСТВО НЕРУХОМОСТІ ПО ВСІЙ УКРАЇНІ</div>
+        <h1>Місце, де<br>починається <em>ваша</em><br>історія.</h1>
+        <p class="hero-copy">Допомагаємо знайти будинок, у якому хочеться залишитися. Від затишних котеджів до просторих заміських осель.</p>
+        <div class="hero-buttons"><a class="button button-dark" href="#catalog">Переглянути об'єкти <span>↗</span></a><a class="text-link" href="#about">Дізнатися про нас <span>→</span></a></div>
+        <div class="hero-stats"><div><strong>15+</strong><span>об'єктів у каталозі</span></div><div><strong>24</strong><span>області України</span></div><div><strong>100%</strong><span>уваги до деталей</span></div></div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1500&q=88" alt="Сучасний заміський будинок серед зелені">
+        <div class="hero-image-tag"><span class="tag-dot"></span><span>Дім — це більше, ніж адреса</span></div>
+        <div class="hero-note"><span class="note-icon">⌂</span><span>Знайдемо простір<br>саме для вас</span></div>
+      </div>
+      <div class="hero-bottom">01 / 04 <span class="hero-bottom-line"></span> НЕРУХОМІСТЬ З ХАРАКТЕРОМ</div>
+    </section>
+
+    <section class="search-section" aria-label="Пошук нерухомості">
+      <div class="search-heading"><span>ЗНАЙДІТЬ СВІЙ ПРОСТІР</span><p>Почніть пошук з головного</p></div>
+      <form class="search-panel" id="searchForm">
+        <label class="search-field"><span>Що шукаєте?</span><select id="typeFilter"><option value="all">Усі типи</option><option value="Будинок">Будинок</option><option value="Котедж">Котедж</option></select></label>
+        <label class="search-field"><span>Місто / область</span><input id="locationFilter" type="search" placeholder="Наприклад, Львів"></label>
+        <label class="search-field"><span>Бюджет до</span><select id="priceFilter"><option value="0">Будь-яка ціна</option><option value="5000000">5 000 000 грн</option><option value="8000000">8 000 000 грн</option><option value="12000000">12 000 000 грн</option><option value="20000000">20 000 000 грн</option></select></label>
+        <button class="button button-green search-submit" type="submit">Знайти об'єкт <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="catalog section" id="catalog">
+      <div class="section-top"><div><div class="eyebrow"><span class="eyebrow-line"></span> НАША ДОБІРКА</div><h2>Будинки, в які<br><em>закохуються.</em></h2></div><p class="section-intro">Перевірені пропозиції в різних куточках України. Обирайте локацію, що відповідає вашому ритму життя.</p></div>
+      <div class="catalog-toolbar"><div class="result-count" id="resultCount">18 об'єктів</div><div class="toolbar-controls"><input id="quickSearch" type="search" placeholder="Пошук за назвою або містом" aria-label="Пошук за назвою або містом"><select id="sortFilter" aria-label="Сортування"><option value="default">Спочатку рекомендовані</option><option value="low">Спочатку дешевші</option><option value="high">Спочатку дорожчі</option><option value="area">За площею</option></select></div></div>
+      <div class="chips" id="quickChips"><button class="chip active" data-chip="all">Усі об'єкти</button><button class="chip" data-chip="Будинок">Будинки</button><button class="chip" data-chip="Котедж">Котеджі</button></div>
+      <div class="property-grid" id="propertyGrid"></div>
+      <div class="catalog-empty" id="emptyState" hidden><span>⌂</span><h3>Нічого не знайдено</h3><p>Спробуйте змінити параметри пошуку.</p><button class="button button-dark" id="resetFilters">Скинути фільтри</button></div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="about-image"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Світла сучасна вітальня з виходом на терасу"><div class="about-image-caption">Простір для вашого життя</div></div>
+      <div class="about-content"><div class="eyebrow"><span class="eyebrow-line"></span> ПРО DOMIVKA</div><h2>Не просто<br>нерухомість.<br><em>Ваше місце.</em></h2><p>DOMIVKA — агентство, яке допомагає знайти не квадратні метри, а відчуття дому. Ми зібрали пропозиції будинків і котеджів по всій Україні, щоб шлях до вашої оселі був зрозумілим і комфортним.</p><p>Уважно ставимося до ваших побажань, цінуємо час і супроводжуємо на кожному етапі вибору.</p><a class="button button-outline" href="#contacts">Поговорімо про ваш дім <span>↗</span></a><div class="about-signature">DOMIVKA <span>— простір, що відчувається</span></div></div>
+    </section>
+
+    <section class="advantages section" id="advantages">
+      <div class="advantages-heading"><div class="eyebrow"><span class="eyebrow-line"></span> ЧОМУ DOMIVKA</div><h2>Ваш спокій —<br><em>наш пріоритет.</em></h2></div>
+      <div class="advantage-list"><article><span class="adv-number">01</span><div><h3>Добірка по всій Україні</h3><p>Від великих міст до тихих передмість — шукаємо там, де вам комфортно.</p></div><span class="adv-icon">↗</span></article><article><span class="adv-number">02</span><div><h3>Увага до деталей</h3><p>Допомагаємо порівняти характеристики, локацію та особливості кожного об'єкта.</p></div><span class="adv-icon">↗</span></article><article><span class="adv-number">03</span><div><h3>Людяний супровід</h3><p>Пояснюємо процес просто та залишаємося на зв'язку від першого запиту до рішення.</p></div><span class="adv-icon">↗</span></article></div>
+    </section>
+
+    <section class="contact section" id="contacts">
+      <div class="contact-copy"><div class="eyebrow"><span class="eyebrow-line"></span> ЗРОБІМО ПЕРШИЙ КРОК</div><h2>Ваш новий дім<br>може бути <em>ближче.</em></h2><p>Розкажіть, який будинок ви шукаєте. Ми допоможемо зорієнтуватися серед пропозицій.</p><div class="contact-detail"><span>EMAIL</span><a href="mailto:hello@domivka.ua">hello@domivka.ua</a></div><div class="contact-detail"><span>ГЕОГРАФІЯ</span><strong>Уся Україна</strong></div></div>
+      <form class="contact-form" id="contactForm"><h3>Залишити заявку</h3><p>Ми зв'яжемося з вами для уточнення деталей.</p><label>Ваше ім'я<input required name="name" placeholder="Як до вас звертатися?"></label><label>Номер телефону<input required name="phone" type="tel" placeholder="+380 __ ___ __ __"></label><label>Що вас цікавить?<select name="interest"><option>Купівля будинку</option><option>Купівля котеджу</option><option>Потрібна консультація</option></select></label><button class="button button-green" type="submit">Надіслати заявку <span>→</span></button><small>Натискаючи кнопку, ви погоджуєтеся на обробку наданих контактних даних.</small><div class="form-message" id="formMessage" role="status"></div></form>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-main"><a class="logo footer-logo" href="index.html"><span class="logo-mark">d</span><span>DOMIVKA</span></a><p>Знайдіть простір,<br>який стане вашим домом.</p><div class="footer-links"><a href="#catalog">Каталог</a><a href="#about">Про нас</a><a href="#advantages">Переваги</a><a href="#contacts">Контакти</a></div><a class="back-top" href="#home">НАГОРУ ↑</a></div><div class="footer-bottom"><span>© 2026 DOMIVKA. Усі права захищені.</span><span>Розробник: Дарья Федорчук, 2026<br><a href="mailto:d.fedorchuk_femp_16_24_b_d@knute.edu.ua">d.fedorchuk_femp_16_24_b_d@knute.edu.ua</a></span><span>НЕРУХОМІСТЬ З ХАРАКТЕРОМ</span></div></footer>
+
+  <div class="modal" id="propertyModal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close aria-label="Закрити">×</button><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
